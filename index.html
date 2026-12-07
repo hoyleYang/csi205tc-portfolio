@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Haoyuan.Yang’s course notebook on network communication and distributed computing.">
+  <title>Haoyuan.Yang · Network notebook</title>
+  <style>
+    :root { color-scheme: light; --paper: #f6f4eb; --ink: #182925; --muted: #4c6057; --line: #c1c8bb; --green: #15543f; --lime: #d8ed91; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 17px/1.55 Inter, -apple-system, sans-serif; }
+    main, header, footer { width: min(1150px, 90%); margin: auto; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 3px solid #bb5815; outline-offset: 4px; }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    header { padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .signature { font: 700 18px var(--mono); text-decoration: none; }
+    .signature span { color: var(--green); }
+    nav { display: flex; gap: 24px; font-size: 14px; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center; padding: clamp(50px, 8vw, 112px) 0; }
+    .eyebrow, figcaption, .kind, footer { font: 12px/1.5 var(--mono); }
+    .eyebrow, .kind { text-transform: uppercase; letter-spacing: .09em; color: var(--green); }
+    h1, h2, h3 { font-family: "Iowan Old Style", Georgia, serif; font-weight: 500; margin: 0; }
+    h1 { font-size: clamp(58px, 7.5vw, 106px); line-height: .96; letter-spacing: -.065em; margin: 19px 0 22px; }
+    h1 em { color: var(--green); font-weight: inherit; }
+    .intro { max-width: 46ch; color: var(--muted); }
+    .cta { display: inline-block; margin-top: 10px; padding: 9px 16px; border-radius: 4px; background: var(--green); color: white; text-decoration: none; }
+    .cta:hover { background: #0d4230; }
+    figure { margin: 0; padding: clamp(20px, 4vw, 44px); background-color: #123b31; color: #f3f7e9; border-radius: 8px; background-image: radial-gradient(#507365 .8px, transparent .8px); background-size: 16px 16px; }
+    figcaption { color: var(--lime); margin-bottom: 24px; }
+    .route { list-style: none; margin: 0; padding: 0; }
+    .route li { position: relative; padding: 0 0 24px 40px; }
+    .route li:last-child { padding-bottom: 0; }
+    .route li::before { position: absolute; left: 3px; top: 6px; width: 12px; height: 12px; border: 2px solid var(--lime); border-radius: 50%; content: ""; background: #123b31; }
+    .route li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 23px; bottom: -4px; border-left: 1px dashed #9cb9a4; }
+    .route strong { display: block; font-size: 19px; }
+    .route span { color: #d4e3d9; font: 13px/1.5 var(--mono); }
+    .work { padding: 34px 0 54px; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(32px, 4vw, 45px); letter-spacing: -.045em; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; margin-top: 24px; }
+    article { border-top: 1px solid var(--line); padding-top: 16px; }
+    h3 { margin: 10px 0 5px; font-size: 28px; line-height: 1.15; }
+    article p { color: var(--muted); margin: 9px 0; max-width: 52ch; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); }
+    @media (max-width: 730px) { .hero, .projects { grid-template-columns: 1fr; } .hero { padding: 40px 0; } nav { gap: 14px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <a class="signature" href="#top"><span aria-hidden="true">~/</span>Haoyuan.Yang</a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="https://github.com/hoyleYang">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">CSI205TC · Personal portfolio</div>
+        <h1 id="page-title">Network<br><em>notebook.</em></h1>
+        <p class="intro">I’m Haoyuan.Yang. I study how data moves between programs, from the fragments of a video frame to the requests that load a webpage.</p>
+        <a class="cta" href="#projects">Explore my projects ↓</a>
+      </div>
+      <figure>
+        <figcaption>A browser request / HTTPS over TCP</figcaption>
+        <ol class="route">
+          <li><strong>Resolve the name</strong><span>DNS supplies an IP address for the hostname.</span></li>
+          <li><strong>Open a connection</strong><span>TCP connects the browser and server.</span></li>
+          <li><strong>Secure the session</strong><span>TLS negotiates encryption and verifies the server.</span></li>
+          <li><strong>Fetch the page</strong><span>HTTP requests the document over TLS.</span></li>
+        </ol>
+      </figure>
+    </section>
+    <section class="work" id="projects" aria-labelledby="work-title">
+      <h2 id="work-title">Course projects</h2>
+      <div class="projects">
+        <article><span class="kind">Sockets / Python</span><h3>Streaming video</h3><p>I built a sender and receiver for JPEG frames and compared TCP and UDP. Packet captures helped me connect what appeared on screen with what travelled between the programs.</p></article>
+        <article><span class="kind">Web / Network analysis</span><h3>Tracing a webpage</h3><p>This portfolio is my test page for exploring DNS, network latency and routing. The question I’m investigating is what my computer can observe between entering a URL and receiving the page.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Haoyuan.Yang · CSI205TC</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
